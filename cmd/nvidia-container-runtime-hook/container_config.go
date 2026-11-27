@@ -239,7 +239,11 @@ func (hookConfig *hookConfig) getContainerConfig() (config *containerConfig) {
 		b = h.BundlePath
 	}
 
-	s := loadSpec(path.Join(b, "config.json"))
+	specPath := path.Join(b, "config.json")
+	if *ociConfigFlag != "" {
+		specPath = *ociConfigFlag
+	}
+	s := loadSpec(specPath)
 
 	privileged := isPrivileged(s)
 

@@ -23,6 +23,8 @@ var (
 	debugflag   = flag.Bool("debug", false, "enable debug output")
 	versionflag = flag.Bool("version", false, "enable version output")
 	configflag  = flag.String("config", "", "configuration file")
+	// levers9: read the container's OCI spec from this path instead of <bundle>/config.json.
+	ociConfigFlag = flag.String("ociconfig", "", "OCI spec (config.json) of the container; default: the bundle's config.json")
 )
 
 func exit() {
